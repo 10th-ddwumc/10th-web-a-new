@@ -29,15 +29,15 @@ function useGetInfiniteLpList(
         initialPageParam: 0,
 
         getNextPageParam: (lastPage) => {
-            const pageInfo = lastPage?.data?.data;
+            const pageInfo = lastPage.data;
 
-            return pageInfo?.hasNext ? pageInfo.nextCursor : undefined;
+            return pageInfo.hasNext ? pageInfo.nextCursor : undefined;
         },
 
         enabled,
 
-        staleTime: 1000 * 60,
-        gcTime: 1000 * 60 * 5,
+        staleTime: 1000 * 60 * 5,
+        gcTime: 1000 * 60 * 10,
     });
 }
 

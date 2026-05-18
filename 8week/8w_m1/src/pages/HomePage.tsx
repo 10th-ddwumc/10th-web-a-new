@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { useInView } from "react-intersection-observer";
 
 import useGetInfiniteLpList from "../hooks/queries/useGetInfiniteLpList";
+import useThrottle from "../hooks/useThrottle";
 import { PAGINATION_ORDER } from "../enums/common";
+import { THROTTLE_DELAY } from "../constants/delay";
 import { LpCard } from "../components/LpCard/LpCard";
 import { LpCardSkeletonList } from "../components/LpCard/LpCardSkeletonList";
 import type { Lp } from "../types/lp";
@@ -24,32 +26,28 @@ const HomePage = () => {
 
     const { ref, inView } = useInView({
         threshold: 0,
+        rootMargin: "200px",
     });
 
+    const throttledFetchNextPage = useThrottle(() => {
+        if (!hasNextPage || isPending || isFetchingNextPage) return;
+
+        console.log(
+            `무한스크롤 API 요청: ${new Date().toLocaleTimeString()}`,
+        );
+
+        fetchNextPage();
+    }, THROTTLE_DELAY);
+
     useEffect(() => {
-        if (inView && hasNextPage && !isFetchingNextPage) {
-            fetchNextPage();
+        if (inView) {
+            throttledFetchNextPage();
         }
-    }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage]);
+    }, [inView, throttledFetchNextPage, lps?.pages.length]);
 
     const lpList: Lp[] =
         lps?.pages
-            ?.flatMap((page) => {
-                const pageData = page?.data?.data;
-
-                // 혹시 응답이 배열로 바로 오는 경우
-                if (Array.isArray(pageData)) {
-                    return pageData;
-                }
-
-                // 현재 프로젝트 응답 구조
-                // page.data.data.data 안에 LP 배열이 있음
-                if (Array.isArray(pageData?.data)) {
-                    return pageData.data;
-                }
-
-                return [];
-            })
+            ?.flatMap((page) => page.data.data)
             .filter((lp): lp is Lp => {
                 return Boolean(lp && typeof lp.id === "number");
             }) ?? [];
@@ -76,8 +74,8 @@ const HomePage = () => {
                     <button
                         onClick={() => setOrder(PAGINATION_ORDER.asc)}
                         className={`px-4 py-1 rounded ${order === PAGINATION_ORDER.asc
-                                ? "bg-black text-white"
-                                : "text-black"
+                            ? "bg-black text-white"
+                            : "text-black"
                             }`}
                     >
                         오래된순
@@ -86,8 +84,8 @@ const HomePage = () => {
                     <button
                         onClick={() => setOrder(PAGINATION_ORDER.desc)}
                         className={`px-4 py-1 rounded ${order === PAGINATION_ORDER.desc
-                                ? "bg-black text-white"
-                                : "text-black"
+                            ? "bg-black text-white"
+                            : "text-black"
                             }`}
                     >
                         최신순
@@ -106,7 +104,7 @@ const HomePage = () => {
                 {isFetchingNextPage && <LpCardSkeletonList count={10} />}
             </div>
 
-            <div ref={ref} className="h-10" />
+            <div ref={ref} className="h-20" />
         </div>
     );
 };

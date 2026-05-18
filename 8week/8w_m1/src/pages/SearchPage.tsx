@@ -4,8 +4,9 @@ import { useInView } from "react-intersection-observer";
 
 import { PAGINATION_ORDER } from "../enums/common";
 import { QUERY_KEY } from "../constants/key";
-import { SEARCH_DEBOUNCE_DELAY } from "../constants/delay";
+import { SEARCH_DEBOUNCE_DELAY, THROTTLE_DELAY } from "../constants/delay";
 import useDebounce from "../hooks/useDebounce";
+import useThrottle from "../hooks/useThrottle";
 import useGetInfiniteLpList from "../hooks/queries/useGetInfiniteLpList";
 import { LpCard } from "../components/LpCard/LpCard";
 import { LpCardSkeletonList } from "../components/LpCard/LpCardSkeletonList";
@@ -46,22 +47,21 @@ const SearchPage = () => {
         threshold: 0,
     });
 
+    const throttledFetchNextPage = useThrottle(() => {
+        if (!hasNextPage || isPending || isFetchingNextPage) return;
+
+        console.log(
+            `검색 무한스크롤 API 요청: ${new Date().toLocaleTimeString()}`,
+        );
+
+        fetchNextPage();
+    }, THROTTLE_DELAY);
+
     useEffect(() => {
-        if (
-            inView &&
-            isSearchEnabled &&
-            hasNextPage &&
-            !isFetchingNextPage
-        ) {
-            fetchNextPage();
+        if (inView && isSearchEnabled) {
+            throttledFetchNextPage();
         }
-    }, [
-        inView,
-        isSearchEnabled,
-        hasNextPage,
-        isFetchingNextPage,
-        fetchNextPage,
-    ]);
+    }, [inView, isSearchEnabled, throttledFetchNextPage, lps?.pages.length]);
 
     useEffect(() => {
         if (!isSearchEnabled) return;
@@ -77,19 +77,7 @@ const SearchPage = () => {
 
     const searchedLpList: Lp[] =
         lps?.pages
-            ?.flatMap((page) => {
-                const pageData = page?.data?.data;
-
-                if (Array.isArray(pageData)) {
-                    return pageData;
-                }
-
-                if (Array.isArray(pageData?.data)) {
-                    return pageData.data;
-                }
-
-                return [];
-            })
+            ?.flatMap((page) => page.data.data)
             .filter((lp): lp is Lp => {
                 return Boolean(lp && typeof lp.id === "number");
             }) ?? [];

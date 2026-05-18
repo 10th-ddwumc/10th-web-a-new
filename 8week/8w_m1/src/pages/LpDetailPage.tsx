@@ -14,10 +14,12 @@ import {
 
 import { getLpDetail } from "../apis/ip";
 import { QUERY_KEY } from "../constants/key";
+import { THROTTLE_DELAY } from "../constants/delay";
 import { useGetLpComments } from "../hooks/queries/useGetLpComments";
 import { useAuth } from "../context/AuthContext";
 import LpCardSkeleton from "../components/LpCard/LpCardSkeleton";
 import useGetMyInfo from "../hooks/queries/useGetMyInfo";
+import useThrottle from "../hooks/useThrottle";
 import usePostLike from "../hooks/mutations/usePostLike";
 import useDeleteLike from "../hooks/mutations/useDeleteLike";
 import usePostComment from "../hooks/mutations/usePostComment";
@@ -117,11 +119,21 @@ const LpDetailPage = () => {
 
     const { ref, inView } = useInView();
 
+    const throttledFetchNextPage = useThrottle(() => {
+        if (!hasNextPage || isFetchingNextPage) return;
+
+        console.log(
+            `댓글 무한스크롤 API 요청: ${new Date().toLocaleTimeString()}`,
+        );
+
+        fetchNextPage();
+    }, THROTTLE_DELAY);
+
     useEffect(() => {
-        if (inView && hasNextPage && !isFetchingNextPage) {
-            fetchNextPage();
+        if (inView) {
+            throttledFetchNextPage();
         }
-    }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage]);
+    }, [inView, throttledFetchNextPage, commentData?.pages.length]);
 
     const comments: LpComment[] =
         commentData?.pages

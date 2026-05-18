@@ -26,8 +26,7 @@ export const useGetLpComments = (lpId: string, order: "asc" | "desc") => {
         initialPageParam: 0,
 
         getNextPageParam: (lastPage) => {
-            // 서버 응답 구조가 data.data 또는 data.data.data로 오는 경우를 모두 대비
-            const pageData = lastPage?.data?.data ?? lastPage?.data;
+            const pageData = lastPage.data;
 
             return pageData?.hasNext ? pageData.nextCursor : undefined;
         },

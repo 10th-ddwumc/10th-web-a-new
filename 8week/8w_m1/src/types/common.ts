@@ -7,11 +7,11 @@ export type CommonResponse<T> = {
     data: T;
 }
 
-export type CursorBasedResponse<T> = CommonResponse<{
+export type CursorBasedResponse<T> = {
     data: T;
     nextCursor: number | null;
     hasNext: boolean;
-}>
+}
 
 
 
