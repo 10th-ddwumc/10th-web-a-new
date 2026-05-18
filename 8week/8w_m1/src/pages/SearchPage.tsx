@@ -61,7 +61,7 @@ const SearchPage = () => {
         if (inView && isSearchEnabled) {
             throttledFetchNextPage();
         }
-    }, [inView, isSearchEnabled, throttledFetchNextPage, lps?.pages.length]);
+    }, [inView, isSearchEnabled, throttledFetchNextPage]);
 
     useEffect(() => {
         if (!isSearchEnabled) return;
