@@ -1,41 +1,22 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import useLogoutMutation from "../hooks/mutations/useLogoutMutation";
+import { HamburgerButton } from "./HamburgerButton";
 
 interface NavbarProps {
-    onToggleSidebar?: () => void;
+    isOpen: boolean;
+    toggle: () => void;
 }
 
-const Navbar = ({ onToggleSidebar }: NavbarProps) => {
+const Navbar = ({ isOpen, toggle }: NavbarProps) => {
     const { accessToken, userName } = useAuth();
 
-    const { mutate: logoutMutate, isPending } = useLogoutMutation();
+    const { mutate: logoutMutation, isPending } = useLogoutMutation();
 
     return (
         <nav className="fixed top-0 w-full flex justify-between items-center p-4 bg-[#121212] z-[51] text-white border-b border-gray-800">
             <div className="flex items-center gap-4">
-                {onToggleSidebar && (
-                    <button
-                        onClick={onToggleSidebar}
-                        className="cursor-pointer hover:text-pink-500"
-                    >
-                        <svg
-                            width="24"
-                            height="24"
-                            viewBox="0 0 48 48"
-                            xmlns="http://www.w3.org/2000/svg"
-                        >
-                            <path
-                                fill="none"
-                                stroke="currentColor"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth="4"
-                                d="M7.95 11.95h32m-32 12h32m-32 12h32"
-                            />
-                        </svg>
-                    </button>
-                )}
+                <HamburgerButton isOpen={isOpen} onClick={toggle} />
 
                 <Link
                     to="/"
@@ -91,7 +72,7 @@ const Navbar = ({ onToggleSidebar }: NavbarProps) => {
                         </span>
 
                         <button
-                            onClick={() => logoutMutate()}
+                            onClick={() => logoutMutation()}
                             disabled={isPending}
                             className="hover:text-pink-500 cursor-pointer disabled:opacity-50"
                         >
