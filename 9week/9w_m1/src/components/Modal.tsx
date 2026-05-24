@@ -1,9 +1,7 @@
-import { useDispatch } from '../hooks/useCustomRedux';
-import { closeModal } from '../features/modal/modalSlice';
-import { clearCart } from '../features/cart/cartSlice';
+import useCartStore from '../store/useCartStore';
 
 const Modal = () => {
-    const dispatch = useDispatch();
+    const { clearCart, closeModal } = useCartStore();
 
     return (
         <aside className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm">
@@ -16,8 +14,8 @@ const Modal = () => {
                     <button
                         type="button"
                         onClick={() => {
-                            dispatch(clearCart());
-                            dispatch(closeModal());
+                            clearCart();
+                            closeModal();
                         }}
                         className="px-6 py-2 bg-emerald-600 text-white font-bold rounded-lg hover:bg-emerald-700 transition-colors shadow-md active:scale-95"
                     >
@@ -25,7 +23,7 @@ const Modal = () => {
                     </button>
                     <button
                         type="button"
-                        onClick={() => dispatch(closeModal())}
+                        onClick={() => closeModal()}
                         className="px-6 py-2 bg-gray-200 text-gray-600 font-bold rounded-lg hover:bg-gray-300 transition-colors shadow-sm active:scale-95"
                     >
                         아니오

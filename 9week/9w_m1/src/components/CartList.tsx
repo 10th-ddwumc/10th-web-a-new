@@ -1,9 +1,9 @@
-import { useSelector } from '../hooks/useCustomRedux';
+import useCartStore from '../store/useCartStore';
 import CartItem from './CartItem';
 import type { Lp } from '../types/cart';
 
 const CartList = () => {
-    const { cartItems } = useSelector((state) => state.cart);
+    const cartItems = useCartStore((state) => state.cartItems);
 
     if (cartItems.length === 0) {
         return (

@@ -1,14 +1,12 @@
-import { useDispatch, useSelector } from '../hooks/useCustomRedux';
-import { openModal } from '../features/modal/modalSlice';
+import useCartStore from '../store/useCartStore';
 
 const PriceBox = () => {
-    const { total, amount, cartItems } = useSelector((state) => state.cart);
-    const dispatch = useDispatch();
+    const { total, amount, cartItems, openModal } = useCartStore();
 
     if (cartItems.length === 0) return null;
 
     const handleInitializeCart = () => {
-        dispatch(openModal());
+        openModal();
     };
 
     return (

@@ -1,15 +1,13 @@
 import { FaShoppingCart } from 'react-icons/fa';
 import { useEffect } from 'react';
-import { useDispatch, useSelector } from '../hooks/useCustomRedux';
-import { calculateTotals } from '../features/cart/cartSlice';
+import useCartStore from '../store/useCartStore';
 
 const Navbar = () => {
-    const { amount, cartItems } = useSelector((state) => state.cart);
-    const dispatch = useDispatch();
+    const { amount, cartItems, calculateTotals } = useCartStore();
 
     useEffect(() => {
-        dispatch(calculateTotals());
-    }, [dispatch, cartItems]);
+        calculateTotals();
+    }, [cartItems, calculateTotals]);
 
     return (
         <nav className="bg-emerald-800 text-white shadow-lg sticky top-0 z-50">

@@ -1,6 +1,5 @@
 import { FaChevronUp, FaChevronDown } from 'react-icons/fa';
-import { useDispatch } from '../hooks/useCustomRedux';
-import { decrease, increase, removeItem } from '../features/cart/cartSlice';
+import useCartStore from '../store/useCartStore';
 import type { Lp } from '../types/cart';
 
 interface CartItemProps {
@@ -8,14 +7,14 @@ interface CartItemProps {
 }
 
 const CartItem = ({ lp }: CartItemProps) => {
-    const dispatch = useDispatch();
+    const { increase, decrease, removeItem } = useCartStore();
 
     const handleIncreaseCount = () => {
-        dispatch(increase({ id: lp.id }));
+        increase({ id: lp.id });
     };
 
     const handleDecreaseCount = () => {
-        dispatch(decrease({ id: lp.id }));
+        decrease({ id: lp.id });
     };
 
     return (
@@ -34,7 +33,7 @@ const CartItem = ({ lp }: CartItemProps) => {
                         ₩{Number(lp.price).toLocaleString()}
                     </p>
                     <button
-                        onClick={() => dispatch(removeItem({ id: lp.id }))}
+                        onClick={() => removeItem({ id: lp.id })}
                         className="text-red-400 text-sm font-medium mt-2 hover:text-red-600 transition-colors w-fit"
                     >
                         삭제
