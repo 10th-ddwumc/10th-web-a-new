@@ -1,5 +1,6 @@
 import { useSelector } from '../hooks/useCustomRedux';
 import CartItem from './CartItem';
+import type { Lp } from '../types/cart';
 
 const CartList = () => {
     const { cartItems } = useSelector((state) => state.cart);
@@ -19,7 +20,7 @@ const CartList = () => {
                 당신의 장바구니
             </h2>
             <div className="space-y-6">
-                {cartItems.map((item) => (
+                {cartItems.map((item: Lp) => (
                     <CartItem key={item.id} lp={item} />
                 ))}
             </div>

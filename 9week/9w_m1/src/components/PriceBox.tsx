@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from '../hooks/useCustomRedux';
-import { clearCart } from '../slices/cartSlice';
+import { openModal } from '../features/modal/modalSlice';
 
 const PriceBox = () => {
     const { total, amount, cartItems } = useSelector((state) => state.cart);
@@ -8,9 +8,7 @@ const PriceBox = () => {
     if (cartItems.length === 0) return null;
 
     const handleInitializeCart = () => {
-        if (window.confirm('장바구니를 초기화하시겠습니까?')) {
-            dispatch(clearCart());
-        }
+        dispatch(openModal());
     };
 
     return (

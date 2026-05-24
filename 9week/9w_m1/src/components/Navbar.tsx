@@ -1,7 +1,7 @@
 import { FaShoppingCart } from 'react-icons/fa';
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from '../hooks/useCustomRedux';
-import { calculateTotals } from '../slices/cartSlice';
+import { calculateTotals } from '../features/cart/cartSlice';
 
 const Navbar = () => {
     const { amount, cartItems } = useSelector((state) => state.cart);

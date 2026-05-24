@@ -1,6 +1,6 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import cartItems from '../constants/cartItems';
-import type { CartItems } from '../types/cart';
+import cartItems from '../../constants/cartItems';
+import type { CartItems, Lp } from '../../types/cart';
 
 export interface CartState {
     cartItems: CartItems;
@@ -10,8 +10,8 @@ export interface CartState {
 
 const initialState: CartState = {
     cartItems: cartItems,
-    amount: cartItems.reduce((acc, item) => acc + item.amount, 0),
-    total: cartItems.reduce((acc, item) => acc + item.amount * Number(item.price), 0),
+    amount: cartItems.reduce((acc: number, item: Lp) => acc + item.amount, 0),
+    total: cartItems.reduce((acc: number, item: Lp) => acc + item.amount * Number(item.price), 0),
 };
 
 const cartSlice = createSlice({
@@ -20,7 +20,7 @@ const cartSlice = createSlice({
     reducers: {
         increase: (state, action: PayloadAction<{ id: string }>) => {
             const itemId = action.payload.id;
-            const item = state.cartItems.find((cartItem) => cartItem.id === itemId);
+            const item = state.cartItems.find((cartItem: Lp) => cartItem.id === itemId);
 
             if (item) {
                 item.amount += 1;
@@ -29,13 +29,13 @@ const cartSlice = createSlice({
 
         decrease: (state, action: PayloadAction<{ id: string }>) => {
             const itemId = action.payload.id;
-            const item = state.cartItems.find((cartItem) => cartItem.id === itemId);
+            const item = state.cartItems.find((cartItem: Lp) => cartItem.id === itemId);
 
             if (item) {
                 item.amount -= 1;
                 if (item.amount < 1) {
                     state.cartItems = state.cartItems.filter(
-                        (cartItem) => cartItem.id !== itemId,
+                        (cartItem: Lp) => cartItem.id !== itemId,
                     );
                 }
             }
@@ -44,7 +44,7 @@ const cartSlice = createSlice({
         removeItem: (state, action: PayloadAction<{ id: string }>) => {
             const itemId = action.payload.id;
             state.cartItems = state.cartItems.filter(
-                (cartItem) => cartItem.id !== itemId,
+                (cartItem: Lp) => cartItem.id !== itemId,
             );
         },
 
@@ -58,7 +58,7 @@ const cartSlice = createSlice({
             let amount = 0;
             let total = 0;
 
-            state.cartItems.forEach((item) => {
+            state.cartItems.forEach((item: Lp) => {
                 amount += item.amount;
                 total += item.amount * Number(item.price);
             });
