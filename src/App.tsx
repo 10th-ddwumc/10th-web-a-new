@@ -1,7 +1,9 @@
 import { useState, useCallback, useMemo, useEffect } from 'react';
+import { Routes, Route } from 'react-router-dom';
 import SearchBar from './components/SearchBar';
 import MovieList from './components/MovieList';
 import MovieModal from './components/MovieModal';
+import MovieDetail from './pages/MovieDetail';
 import type { Movie } from './types/movie';
 
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
@@ -35,14 +37,8 @@ function App() {
   const handleChange = useCallback((value: string) => setQuery(value), []);
   const handleAdultChange = useCallback((value: boolean) => setIncludeAdult(value), []);
   const handleLanguageChange = useCallback((value: string) => setLanguage(value), []);
-
-  const handleMovieClick = useCallback((movie: Movie) => {
-    setSelectedMovie(movie);
-  }, []);
-
-  const handleCloseModal = useCallback(() => {
-    setSelectedMovie(null);
-  }, []);
+  const handleMovieClick = useCallback((movie: Movie) => setSelectedMovie(movie), []);
+  const handleCloseModal = useCallback(() => setSelectedMovie(null), []);
 
   const handleSubmit = useCallback(async (e: React.FormEvent) => {
     e.preventDefault();
@@ -73,23 +69,26 @@ function App() {
   }, [movies]);
 
   return (
-    <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '20px' }}>
-      <h1 style={{ textAlign: 'center' }}>영화 검색</h1>
-      <SearchBar
-        value={query}
-        onChange={handleChange}
-        onSubmit={handleSubmit}
-        includeAdult={includeAdult}
-        onAdultChange={handleAdultChange}
-        language={language}
-        onLanguageChange={handleLanguageChange}
-      />
-      {loading && <p style={{ textAlign: 'center' }}>검색 중...</p>}
-      <MovieList movies={filteredMovies} onMovieClick={handleMovieClick} />
-      {selectedMovie && (
-        <MovieModal movie={selectedMovie} onClose={handleCloseModal} />
-      )}
-    </div>
+    <Routes>
+      <Route path="/movies/:movieId" element={<MovieDetail />} />
+      <Route path="/" element={
+        <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '20px' }}>
+          <h1 style={{ textAlign: 'center' }}>영화 검색</h1>
+          <SearchBar
+            value={query}
+            onChange={handleChange}
+            onSubmit={handleSubmit}
+            includeAdult={includeAdult}
+            onAdultChange={handleAdultChange}
+            language={language}
+            onLanguageChange={handleLanguageChange}
+          />
+          {loading && <p style={{ textAlign: 'center' }}>검색 중...</p>}
+          <MovieList movies={filteredMovies} onMovieClick={handleMovieClick} />
+          {selectedMovie && <MovieModal movie={selectedMovie} onClose={handleCloseModal} />}
+        </div>
+      } />
+    </Routes>
   );
 }
 
