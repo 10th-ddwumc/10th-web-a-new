@@ -9,9 +9,9 @@ function App() {
   const { cartItems, total, calculateTotals } = useCartStore()
   const { isOpen, openModal } = useModalStore()
 
-  useEffect(() => {
-    calculateTotals()
-  }, [cartItems])
+useEffect(() => {
+  calculateTotals()
+}, [cartItems, calculateTotals])  // ← calculateTotals 추가
 
   return (
     <div className="min-h-screen bg-gray-100">
