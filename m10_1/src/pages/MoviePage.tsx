@@ -4,7 +4,6 @@ import type { Movie, MovieResponse } from "../types/movie";
 import MovieCard from "../components/MovieCard";
 import { LoadingSpinner } from "../components/LoadingSpinner";
 import { useParams } from "react-router-dom";
-import MovieDetailModal from "../components/MovieDetailModal";
 
 export default function MoviePage() {
   const [movies, setMovies] = useState<Movie[]>([]);
@@ -15,7 +14,6 @@ export default function MoviePage() {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [includeAdult, setIncludeAdult] = useState<boolean>(false);
   const [language, setLanguage] = useState<string>('ko-KR');
-  const [selectedMovieId, setSelectedMovieId] = useState<number | null>(null);
 
   const { category } = useParams<{ category: string }>();
 
@@ -23,7 +21,6 @@ export default function MoviePage() {
     setPage(1);
     setKeyword('');
     setSearchQuery('');
-    setSelectedMovieId(null);
   }, [category]);
 
   useEffect((): void => {
@@ -149,7 +146,6 @@ export default function MoviePage() {
             movies.map((movie) => (
               <div 
                 key={movie.id} 
-                onClick={() => setSelectedMovieId(movie.id)}
                 className="transition-transform duration-200 hover:-translate-y-1 cursor-pointer"
               >
                 <MovieCard movie={movie} />
@@ -161,14 +157,6 @@ export default function MoviePage() {
             </div>
           )}
         </div>
-      )}
-
-      {selectedMovieId !== null && (
-        <MovieDetailModal
-          movieId={selectedMovieId}
-          language={language}
-          onClose={() => setSelectedMovieId(null)}
-        />
       )}
     </div>
   );

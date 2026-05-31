@@ -3,6 +3,7 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import NotFoundPage from './pages/NotFoundPage';
 import HomePage from './pages/HomePage';
 import MoviePage from './pages/MoviePage';
+import MovieDetailPage from './pages/MovieDetailPage';
 
 const router = createBrowserRouter([
   {
@@ -13,6 +14,10 @@ const router = createBrowserRouter([
       {
         path: 'movies/:category',
         element: <MoviePage />,
+      },
+      {
+        path: 'movies/:movieId',
+        element: <MovieDetailPage />,
       },
     ],
   },
