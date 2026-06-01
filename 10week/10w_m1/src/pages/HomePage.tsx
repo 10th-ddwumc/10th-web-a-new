@@ -25,12 +25,9 @@ export default function HomePage() {
         axiosRequestConfig,
     );
 
-    const handleMovieFilters = useCallback(
-        (filters: MovieFilters): void => {
-            setFilters(filters);
-        },
-        [setFilters],
-    );
+    const handleMovieFilters = useCallback((newFilters: MovieFilters): void => {
+        setFilters(newFilters);
+    }, []);
 
     if (error) {
         return <div>{error}</div>;
