@@ -6,8 +6,8 @@ import './App.css';
 export default function App() {
   return (
     <main className='flex flex-col justify-center items-center h-dvh'>
-      {/* <UseCallbackPage /> */}
-      <UseMemoPage />
+      <UseCallbackPage />
+      {/* <UseMemoPage /> */}
 
     </main>
   );

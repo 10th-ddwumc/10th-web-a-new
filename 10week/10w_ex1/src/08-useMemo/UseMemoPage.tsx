@@ -34,9 +34,9 @@ export default function UseMemoPage() {
 
             <h2>소수 리스트:</h2>
 
-            <div className='flex flex-wrap'>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'center' }}>
                 {primes.map((prime) => (
-                    <div key={prime}>{prime}&nbsp;</div>
+                    <span key={prime}>{prime}</span>
                 ))}
             </div>
 
